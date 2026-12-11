@@ -6,3 +6,4 @@ Matthis
 Maelig
 Zoé
 Morgane
+Hugo
