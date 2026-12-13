@@ -23,13 +23,39 @@ $p \times 400 > (1 - p) \times 50$
 soit
   $p > t^{\ast} = \frac{50}{50 + 400} \approx 0{,}11$
   Ce seuil est réajusté sur la validation.
-* **Seuil d'utilité :** 
+* **Seuil d'utilité :** Le modèle n'est utile que s'il génère un coût strictement inférieur à la meilleure règle constante sur la validation :
+  * « Toujours réserver » : `11,75 M€`
+  * « Ne jamais réserver » : `19,20 M€` (malgré une exactitude de `83 %`, ce qui confirme que l'accuracy est inadaptée ici).
+* **Suivi statistique :** Log-loss, score de Brier, PR-AUC (pertinente avec `17 %` de positifs en validation) et ROC-AUC. Compte tenu du volume de positifs en validation (`48` cas), chaque estimation de coût est accompagnée d'un intervalle de confiance calculé par *bootstrap* par mois.
 
 ## 4. Les garde-fous
 
+* **Variables interdites :**
+  * Toute information postérieure à la fin du mois $t$.
+  * Tout calendrier prévisionnel ou annonce publique (manifestes de lancement, dates prévues, presse), absents de GCAT sur l'historique complet et biaisés par l'optimisme des opérateurs (ex. : Ariane 6 avec 6 vols annoncés en 2025 pour 4 réalisés).
+  * L'identifiant ou le nom de la famille de lanceurs : le modèle doit apprendre la dynamique de cadence et non mémoriser des lanceurs spécifiques.
+* **Prévention des fuites de données (*data leakage*) :** Deux mois consécutifs partageant deux mois de fenêtre cible, une zone tampon (*embargo*) de 3 mois est retirée entre chaque découpage temporel :
+* **Apprentissage :** janvier 2000 à septembre 2019
+  * **Validation :** janvier 2020 à septembre 2022
+  * **Test :** janvier 2023 à juillet 2026 (ouvert une seule fois en fin de projet)
+* **Protection des personnes et gouvernance :** Aucune donnée personnelle n'est traitée (catalogue purement technique). Le modèle est un outil d'aide à la décision : il émet une alerte, mais le directeur des opérations décide et signe.
+* **Vérifications automatisées dans le code :** Tests unitaires garantissant l'absence de fuite temporelle (aucune feature du mois $t$ n'utilise de donnée $> t$) et la stricte séparation des trois blocs temporels.
+* **Signé :** Le directeur des opérations de lancement.
 
 ## 5. Les données
 
+* **Source et licence :** Catalogue **GCAT** (*General Catalog of Artificial Space Objects*, Jonathan McDowell), fichier `launch.tsv` (version du 2 novembre 2026, [planet4589.org/space/gcat](https://planet4589.org/space/gcat)), sous licence **CC-BY** (compatible avec un dépôt public sous réserve de citation).
+* **Périmètre et volumétrie :** Tentatives de lancement orbital de 1995 à octobre 2026 (1995–1999 servant uniquement à initialiser les premières fenêtres glissantes de 12 mois). La table de travail couvre janvier 2000 à juillet 2026 :
+  * **Total :** `2 454` observations $(\text{famille}, \text{mois})$ sur `41` familles, dont `513` trous de cadence (`21 %`).
+  * **Apprentissage :** `1 631` lignes (`23 %` de positifs).
+  * **Validation :** `283` lignes (`17 %` de positifs).
+  * **Test :** `482` lignes (`14 %` de positifs).
+* **Ce qui manque :** Aucun carnet de commandes ni calendrier prévisionnel ; le regroupement des variantes en familles repose sur des règles appliquées au champ `LV_Type` revues manuellement ; certaines dates anciennes ne sont connues qu'au mois près.
+* **Biais et limites connus :**
+  * Baisse tendancielle du taux de positifs au fil des décennies (`23 %` en apprentissage contre `14 %` en test), traduisant une fiabilisation globale du secteur.
+  * `29` trous de cadence correspondent à des retraits définitifs de lanceurs.
+  * Surreprésentation des familles chinoises (`30 %` des lignes).
+  * **Limite structurelle :** Le modèle n'observe que la cadence passée ; il anticipe l'essoufflement progressif d'un lanceur mais ne peut pas prédire un accident soudain (l'explosion de Falcon 9 en septembre 2016 était invisible dans les données d'août 2016).
 
 ## 6. Le plan
 
