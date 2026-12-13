@@ -6,8 +6,8 @@ Pour quels lanceurs en service (au moins 4 tentatives sur les 12 derniers mois) 
 * **Qui décide et quand :** Le directeur des opérations de lancement d'Orbis Placement, chaque mois. Orbis est fictive, mais le métier existe : courtier et intégrateur de lancements (équivalents réels : Exolaunch, SEOPS, ISILaunch). Orbis place des petits satellites en passagers secondaires sur tout type de lanceur. 
 * * **Quoi :** Réserver une place secondaire de secours sur un autre lanceur, ou ne rien faire.
 * **Ce que coûte une erreur :**
-  * Fausse alerte (réserver inutilement) : $\approx 50\text{ k\$}$.
-  * Non-détection (ne pas réserver alors qu'un blocage survient) : $\approx 400\text{ k\$}$.
+  * Fausse alerte (réserver inutilement) : $\approx 50\text{ k&#36;}$.
+  * Non-détection (ne pas réserver alors qu'un blocage survient) : $\approx 400\text{ k&#36;}$.
 
 ## 2. La cible
 * **Nom et règle de calcul :** Variable binaire `y` $(y \in \{0, 1\})$ pour chaque couple (famille de lanceurs, mois $t$) ayant au moins 4 tentatives sur $[t-12\text{ mois}, t]$. $y = 1$ : sur les 3 mois suivants $(t+1$, $t+2$ et $t+3)$, la famille de lanceurs ne fait aucune tentative de lancement orbital, réussie ou non (trou de cadence) ; $y = 0$ sinon.
@@ -16,10 +16,10 @@ Pour quels lanceurs en service (au moins 4 tentatives sur les 12 derniers mois) 
 
 ## 3. La métrique
 * **Décision :** Coût attendu par décision au seuil retenu :
-  $$C(t^*) = 50\text{ k\$} \cdot \text{FP} + 400\text{ k\$}$ \cdot \text{FN}$$
+  $$C(t^*) = 50\text{ k&#36;} \cdot \text{FP} + 400\text{ k&#36;} \cdot \text{FN}$$
  Le seuil théorique optimal sur probabilités calibrées est calculé de la façon suivante :
 On réserve si 
-$$p \times 400 > (1 - p) \times 50$$ 
+$$p \times 400 > (1 - p) \times 50$$
 soit
   $$p > t^* = \frac{50}{50 + 400} \approx 0{,}11$$
   Ce seuil est réajusté sur la validation.
