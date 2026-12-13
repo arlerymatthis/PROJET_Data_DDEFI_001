@@ -1,6 +1,6 @@
 # Cahier des charges · équipe Cadence
 ## La question
-Pour quels lanceurs en service (au moins 4 tentatives sur les 12 derniers mois) le directeur des opérations de lancement d'Orbis Placement doit-il, tous les mois, réserver une place de secours sur un autre lanceur pour les 3 mois suivants afin d'éviter que des satellites clients restent bloqués au sol sans payer inutilement ?
+Pour quels lanceurs en service (au moins 4 tentatives sur les 12 derniers mois) le directeur des opérations de lancement d'Orbis Placement doit-il, tous les mois, réserver une place de secours sur un autre lanceur pour les 3 mois suivants afin de minimiser le coût total des erreurs ?
 
 ## 1. La décision
 * **Qui décide et quand :** Le directeur des opérations de lancement d'Orbis Placement, chaque mois. Orbis est fictive, mais le métier existe : courtier et intégrateur de lancements (équivalents réels : Exolaunch, SEOPS, ISILaunch). Orbis place des petits satellites en passagers secondaires sur tout type de lanceur. 
