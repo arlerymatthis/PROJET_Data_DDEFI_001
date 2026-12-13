@@ -44,4 +44,6 @@ soit
 ### Les vraies personnes
 * **A. Maelig Depoid :** Centrale Méditerranée (option données et apprentissage automatique), double diplôme Sciences Po Aix ; *métier visé :* analyse de la performance opérationnelle / aide à la décision ; *pourquoi ce track :* relier la modélisation prédictive à une décision opérationnelle chiffrée ; *centres d'intérêt :* secteur spatial, économie de l'espace en Europe.
 * **B. Zoé SERRA :** Centrale Méditerranée, alternante chez Sopra Steria en développement web ; *métier visé :* développeuse ; *pourquoi ce track :* découvrir l'analyse de données pour comprendre comment exploiter les données produites par les systèmes ; *centres d'intérêt :* gymnastique artistique, rugby.
+* **C. Matthis ARLERY :** Centrale méditerranée ; *métier visé :* je n'ai pas encore d'idée très précise, probablement quelque chose en lien avec la gestion de projet ; *pourquoi ce track :* maitriser de nouveau outils en lien avec la gestion de données, avoir une idée plus précise de ce à quoi ressemble les métiers liés à la data ; *centres d'intérêt :* gestion de projet, énergie, sports de montagne (randonnée, ski, parapente...).
+
 * **C. [Prénom Nom] :** [Formation / stages] ; *métier visé :* [ex. Data Engineer / Consultant Data / je ne sais pas encore] ; *pourquoi ce track :* [...] ; *centres d'intérêt :* [...][cite: 975].
